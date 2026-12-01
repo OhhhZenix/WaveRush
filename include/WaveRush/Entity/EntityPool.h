@@ -13,6 +13,7 @@ namespace wr {
   class EntityPool {
   public:
     static auto Instance() -> EntityPool&;
+    EntityPool(std::uint32_t maxEntities);
     template <typename T> auto HasComponent() -> bool;
     template <typename T> auto GetComponent() -> T&;
 
@@ -23,8 +24,6 @@ namespace wr {
     std::vector<bool> m_Alive;
     std::size_t m_MaxEntities;
     std::size_t m_NumEntities;
-
-    EntityPool(std::uint32_t maxEntities);
   };
 
 } // namespace wr
