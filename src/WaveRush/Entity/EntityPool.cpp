@@ -12,15 +12,15 @@ namespace wr {
     return pool;
   }
 
-  template <typename T> auto EntityPool::hasComponent() -> bool { return false; }
+  template <typename T> auto EntityPool::HasComponent() -> bool { return false; }
 
-  template <typename T> auto EntityPool::getComponent() -> T& { return T{}; }
+  template <typename T> auto EntityPool::GetComponent() -> T& { return T{}; }
 
-  EntityPool::EntityPool(std::size_t max_entities) : max_entities_(max_entities), num_entities_(0) {
-    std::apply([max_entities](auto&... vec) -> auto { (vec.reserve(max_entities), ...); }, components_);
-    generation_.reserve(max_entities);
-    tags_.reserve(max_entities);
-    alive_.reserve(max_entities);
+  EntityPool::EntityPool(std::size_t maxEntities) : m_MaxEntities(maxEntities), m_NumEntities(0) {
+    std::apply([maxEntities](auto&... vec) -> auto { (vec.reserve(maxEntities), ...); }, m_Components);
+    m_Generations.reserve(maxEntities);
+    m_Tags.reserve(maxEntities);
+    m_Alive.reserve(maxEntities);
   }
 
 } // namespace wr
