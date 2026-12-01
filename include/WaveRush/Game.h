@@ -14,7 +14,7 @@ namespace wr {
     auto Close() -> void;
 
   private:
-    bool running_;
+    bool m_Running;
   };
 
 } // namespace wr
