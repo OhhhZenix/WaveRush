@@ -24,7 +24,7 @@ namespace wr {
     std::size_t m_MaxEntities;
     std::size_t m_NumEntities;
 
-    EntityPool(std::size_t maxEntities);
+    EntityPool(std::uint32_t maxEntities);
   };
 
 } // namespace wr
