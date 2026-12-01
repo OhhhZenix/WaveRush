@@ -8,8 +8,8 @@
 namespace wr {
 
   auto EntityPool::Instance() -> EntityPool& {
-    static EntityPool pool(wr::MAX_ENTITIES);
-    return pool;
+    static EntityPool s_EntityPool(wr::MAX_ENTITIES);
+    return s_EntityPool;
   }
 
   template <typename T> auto EntityPool::HasComponent() -> bool { return false; }
