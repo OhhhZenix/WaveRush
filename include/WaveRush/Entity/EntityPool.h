@@ -13,18 +13,18 @@ namespace wr {
   class EntityPool {
   public:
     static auto Instance() -> EntityPool&;
-    template <typename T> auto hasComponent() -> bool;
-    template <typename T> auto getComponent() -> T&;
+    template <typename T> auto HasComponent() -> bool;
+    template <typename T> auto GetComponent() -> T&;
 
   private:
-    ComponentPool components_;
-    std::vector<std::uint32_t> generation_;
-    std::vector<std::string> tags_;
-    std::vector<bool> alive_;
-    std::size_t max_entities_;
-    std::size_t num_entities_;
+    ComponentPool m_Components;
+    std::vector<std::uint32_t> m_Generations;
+    std::vector<std::string> m_Tags;
+    std::vector<bool> m_Alive;
+    std::size_t m_MaxEntities;
+    std::size_t m_NumEntities;
 
-    EntityPool(std::size_t max_entities);
+    EntityPool(std::size_t maxEntities);
   };
 
 } // namespace wr
