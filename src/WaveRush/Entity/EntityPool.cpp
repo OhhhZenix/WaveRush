@@ -16,7 +16,7 @@ namespace wr {
 
   template <typename T> auto EntityPool::GetComponent() -> T& { return T{}; }
 
-  EntityPool::EntityPool(std::size_t maxEntities) : m_MaxEntities(maxEntities), m_NumEntities(0) {
+  EntityPool::EntityPool(std::uint32_t maxEntities) : m_MaxEntities(maxEntities), m_NumEntities(0) {
     std::apply([maxEntities](auto&... vec) -> auto { (vec.reserve(maxEntities), ...); }, m_Components);
     m_Generations.reserve(maxEntities);
     m_Tags.reserve(maxEntities);
