@@ -16,8 +16,10 @@ namespace wr {
     running_ = false;
   }
 
-  void Game::Run() {
-    while (!WindowShouldClose() && IsRunning()) {
+  auto Game::Run() -> void {
+    while (running_) {
+      if (WindowShouldClose())
+        Close();
 
       BeginDrawing();
       ClearBackground(RAYWHITE);
@@ -25,8 +27,6 @@ namespace wr {
     }
   }
 
-  auto Game::IsRunning() -> bool { return running_; }
-
-  void Game::SetRunning(bool value) { running_ = value; }
+  auto Game::Close() -> void { running_ = false; }
 
 } // namespace wr
