@@ -16,6 +16,7 @@
 
         packages = with pkgs; [
           # tools
+          git
           clang
           cmake
           gnumake
