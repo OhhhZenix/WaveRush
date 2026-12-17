@@ -3,7 +3,8 @@
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
-  outputs = { nixpkgs, ... }:
+  outputs =
+    { nixpkgs, ... }:
     let
       system = "x86_64-linux";
       pkgs = nixpkgs.legacyPackages.${system};
@@ -14,27 +15,27 @@
         CXX = "${pkgs.clang}/bin/clang++";
         OBJCXX = "${pkgs.clang}/bin/clang++";
 
-        packages = with pkgs; [
+        packages = [
           # nix
-          nil
-          nixd
+          pkgs.nil
+          pkgs.nixd
 
           # tools
-          git
-          clang
-          cmake
-          gnumake
-          pkg-config
+          pkgs.git
+          pkgs.clang
+          pkgs.cmake
+          pkgs.gnumake
+          pkgs.pkg-config
 
           # libs
-          alsa-lib
-          libGL
-          libx11
-          libxcursor
-          libxi
-          libxinerama
-          libxrandr
-          libxxf86vm
+          pkgs.alsa-lib
+          pkgs.libGL
+          pkgs.libx11
+          pkgs.libxcursor
+          pkgs.libxi
+          pkgs.libxinerama
+          pkgs.libxrandr
+          pkgs.libxxf86vm
         ];
       };
     };
