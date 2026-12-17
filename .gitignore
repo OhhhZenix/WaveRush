@@ -12,3 +12,6 @@ out/
 
 # Clang
 .cache/
+
+# direnv
+.direnv/
