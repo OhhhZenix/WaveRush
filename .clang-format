@@ -12,5 +12,5 @@ IncludeBlocks: Regroup
 IncludeCategories:
   - Regex: '^".*"'
     Priority: 1
-  - Regex: '^<.*>'
+  - Regex: "^<.*>"
     Priority: 2
