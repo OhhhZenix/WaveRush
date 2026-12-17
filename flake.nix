@@ -15,6 +15,10 @@
         OBJCXX = "${pkgs.clang}/bin/clang++";
 
         packages = with pkgs; [
+          # nix
+          nil
+          nixd
+
           # tools
           git
           clang
